@@ -1,0 +1,758 @@
+```html
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abai Autoretail — Автомобили с пробегом в г. Семей</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение шрифта Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Подключение иконок Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f4fce8',
+                            100: '#e6f8cc',
+                            200: '#cef19e',
+                            300: '#aee566',
+                            400: '#8fd636',
+                            500: '#72bc18', // Фирменный сочный зеленый AAR
+                            600: '#56950f',
+                            700: '#427210',
+                            800: '#375a13',
+                            900: '#2f4d15',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-slate-900 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- ==================== ШАПКА САЙТА (HEADER) ==================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Фирменный логотип AAR -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-500 flex items-center justify-center shadow-md shadow-brand-500/20 group-hover:bg-brand-600 transition-colors">
+                        <svg class="w-9 h-7 text-white" viewBox="0 0 120 75" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Стилизованная монограмма AAR -->
+                            <path d="M10 65L28 12H42L60 65H47L43 52H27L23 65H10ZM30 41H40L35 24L30 41Z" fill="currentColor"/>
+                            <path d="M54 65L72 12H86L104 65H91L87 52H71L67 65H54ZM74 41H84L79 24L74 41Z" fill="currentColor" fill-opacity="0.85"/>
+                            <path d="M92 12H108C115 12 119 16 119 23C119 29 115 33 109 34L119 65H106L98 35H95V65H85V12H92Z" fill="#1e293b"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 leading-none">
+                            ABAI <span class="text-brand-600">AUTORETAIL</span>
+                        </span>
+                        <span class="block text-xs font-medium text-slate-500 mt-1">
+                            Автомобили с пробегом • г. Семей
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Навигация (Desktop) -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                    <a href="#catalog" class="hover:text-brand-600 transition-colors">Авто в наличии (5)</a>
+                    <a href="#whatsapp-order" class="hover:text-brand-600 transition-colors">Связаться в WhatsApp</a>
+                    <a href="#location" class="hover:text-brand-600 transition-colors">Адрес и карта</a>
+                </nav>
+
+                <!-- Кнопки быстрой связи -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="https://instagram.com/abai_autoretail" target="_blank" rel="noopener noreferrer" 
+                       aria-label="Instagram Abai Autoretail"
+                       class="p-3 rounded-2xl bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition-colors">
+                        <i class="fa-brands fa-instagram text-lg"></i>
+                    </a>
+                    <button onclick="scrollToOrder()" 
+                            class="inline-flex items-center gap-2 px-4 py-3 sm:px-5 rounded-2xl bg-brand-500 hover:bg-brand-600 text-white font-semibold text-sm shadow-md shadow-brand-500/25 transition-all active:scale-95">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span class="hidden sm:inline">Написать в WhatsApp</span>
+                        <span class="sm:hidden">WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== ГЛАВНЫЙ ЭКРАН (HERO) ==================== -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-brand-50/70 via-white to-white pt-10 pb-14 sm:pt-16 sm:pb-20 border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100 text-brand-800 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                        Выкуп • Продажа • Обмен в г. Семей
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                        Проверенные автомобили с пробегом в <span class="text-brand-600">Abai Autoretail</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+                        Выберите интересующий автомобиль из актуального наличия ниже — сайт автоматически подготовит готовое сообщение для быстрой консультации с менеджером в WhatsApp.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
+                        <a href="#catalog" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-base shadow-lg shadow-brand-500/25 transition-all">
+                            <span>Смотреть автомобили</span>
+                            <i class="fa-solid fa-arrow-down text-sm"></i>
+                        </a>
+                        <a href="#location" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 font-semibold text-base border border-slate-200 transition-all">
+                            <i class="fa-solid fa-location-dot text-brand-600"></i>
+                            <span>ул. Каржаубайулы 249Б/1</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Карточка преимуществ и контактов -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xl shadow-slate-200/40 space-y-5">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-brand-600">Автосалон в Семее</p>
+                                <h2 class="text-xl font-bold text-slate-900 mt-0.5">Abai Autoretail</h2>
+                            </div>
+                            <span class="px-3 py-1 rounded-xl bg-brand-50 text-brand-700 font-bold text-sm">
+                                5 авто в наличии
+                            </span>
+                        </div>
+                        <ul class="space-y-3.5 text-sm text-slate-700">
+                            <li class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-slate-400 font-medium">Адрес площадки</span>
+                                    <span class="font-semibold text-slate-900">г. Семей, ул. Каржаубайулы 249Б/1</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-slate-400 font-medium">Отдел продаж (WhatsApp / Звонки)</span>
+                                    <a href="tel:+77082601608" class="font-semibold text-slate-900 hover:text-brand-600 transition-colors">+7 708 260 16 08</a>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-brands fa-instagram text-base"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-slate-400 font-medium">Наш Instagram</span>
+                                    <a href="https://instagram.com/abai_autoretail" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-600 hover:underline">@abai_autoretail</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== КАТАЛОГ АВТОМОБИЛЕЙ ==================== -->
+    <section id="catalog" class="py-14 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Актуальный каталог</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Автомобили в наличии</h2>
+                    <p class="text-slate-500 text-sm sm:text-base mt-2">Нажмите «Выбрать авто», чтобы сразу подготовить заявку в WhatsApp по конкретной машине.</p>
+                </div>
+
+                <!-- Фильтр по маркам (только из доступных 5 авто) -->
+                <div class="flex flex-wrap gap-2" id="filter-buttons">
+                    <button onclick="filterCars('all')" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-2xl text-sm font-semibold bg-brand-500 text-white shadow-sm transition-all">
+                        Все (5)
+                    </button>
+                    <button onclick="filterCars('Toyota')" data-filter="Toyota" class="filter-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-all">
+                        Toyota (3)
+                    </button>
+                    <button onclick="filterCars('Lexus')" data-filter="Lexus" class="filter-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-all">
+                        Lexus (1)
+                    </button>
+                    <button onclick="filterCars('Lada')" data-filter="Lada" class="filter-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-all">
+                        Lada (1)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Сетка карточек (генерируется строго из массива 5 машин) -->
+            <div id="cars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Карточки рендерятся через JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ФОРМА ВЫБОРА АВТО И ПЕРЕХОДА В WHATSAPP ==================== -->
+    <section id="whatsapp-order" class="py-14 sm:py-20 bg-slate-50 border-y border-slate-200/70">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl shadow-slate-200/50 border border-slate-200/80">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-600">
+                            <i class="fa-brands fa-whatsapp text-sm"></i> Быстрая связь с менеджером
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Написать в WhatsApp</h2>
+                    </div>
+                    <div class="text-sm text-slate-500 font-medium">
+                        Номер: <span class="text-slate-900 font-bold">+7 708 260 16 08</span>
+                    </div>
+                </div>
+
+                <div class="mt-6 space-y-6">
+                    <!-- Шаг 1: Обязательный выбор автомобиля -->
+                    <div>
+                        <label for="car-select" class="block text-sm font-bold text-slate-800 mb-2">
+                            1. Выберите автомобиль из наличия <span class="text-red-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <select id="car-select" onchange="handleCarSelection()"
+                                    class="w-full appearance-none rounded-2xl border-2 border-slate-200 bg-white px-4 py-4 pr-11 text-base font-semibold text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15 transition-all cursor-pointer">
+                                <option value="">— Выберите автомобиль из наличия —</option>
+                                <!-- Опции добавляются из строгого списка 5 машин -->
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <!-- Подсказка / предупреждение, если авто не выбрано -->
+                        <p id="selection-warning" class="mt-2 text-xs sm:text-sm text-amber-600 font-medium flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>Перед отправкой в WhatsApp обязательно выберите интересующий автомобиль из списка выше.</span>
+                        </p>
+                    </div>
+
+                    <!-- Шаг 2: Предпросмотр сгенерированного сообщения -->
+                    <div id="preview-box" class="rounded-2xl bg-brand-50/70 border border-brand-200 p-5 transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-brand-800 flex items-center gap-1.5">
+                                <i class="fa-solid fa-message"></i> Подготовленный текст для WhatsApp:
+                            </span>
+                            <button type="button" id="copy-btn" onclick="copyMessageText()" disabled
+                                    class="text-xs font-semibold text-brand-700 hover:text-brand-900 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/80 border border-brand-200 transition-colors">
+                                <i class="fa-regular fa-copy"></i>
+                                <span id="copy-btn-text">Скопировать</span>
+                            </button>
+                        </div>
+                        <p id="whatsapp-message-preview" class="text-sm sm:text-base text-slate-500 italic leading-relaxed">
+                            Выберите автомобиль выше, чтобы сформировать текст сообщения...
+                        </p>
+                    </div>
+
+                    <!-- Шаг 3: Кнопка перехода в WhatsApp -->
+                    <div class="pt-2">
+                        <button type="button" id="whatsapp-submit-btn" onclick="openWhatsApp()"
+                                class="w-full py-4 px-6 rounded-2xl font-bold text-base sm:text-lg flex items-center justify-center gap-3 transition-all shadow-lg bg-slate-200 text-slate-500 cursor-not-allowed">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>Перейти в WhatsApp и отправить</span>
+                        </button>
+                        <p class="text-center text-xs text-slate-400 mt-3">
+                            Откроется официальный чат WhatsApp с номером +7 708 260 16 08 и уже вставленным текстом по выбранной машине.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== КАРТА И АДРЕС АВТОСАЛОНА ==================== -->
+    <section id="location" class="py-14 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-8 sm:mb-10">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Как нас найти</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Адрес автосалона на карте</h2>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Информационная карточка адреса -->
+                <div class="lg:col-span-4 flex flex-col justify-between bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200/80 space-y-6">
+                    <div class="space-y-5">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-500 text-white flex items-center justify-center text-xl shadow-md shadow-brand-500/20">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">Abai Autoretail</h3>
+                            <p class="text-slate-600 font-medium mt-1">г. Семей, ул. Каржаубайулы 249Б/1</p>
+                        </div>
+                        <div class="space-y-3 pt-2 border-t border-slate-200/80 text-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-500">Режим работы:</span>
+                                <span class="font-semibold text-slate-900">Ежедневно, 10:00 – 19:00</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-500">Телефон / WhatsApp:</span>
+                                <a href="tel:+77082601608" class="font-semibold text-brand-600 hover:underline">+7 708 260 16 08</a>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-500">Instagram:</span>
+                                <a href="https://instagram.com/abai_autoretail" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-600 hover:underline">@abai_autoretail</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Кнопки построения маршрута в 2ГИС и Яндекс.Картах -->
+                    <div class="space-y-3 pt-4">
+                        <a href="https://2gis.kz/semey/search/%D0%A1%D0%B5%D0%BC%D0%B5%D0%B9%2C%20%D0%9A%D0%B0%D1%80%D0%B6%D0%B0%D1%83%D0%B1%D0%B0%D0%B9%D1%83%D0%BB%D1%8B%20249%D0%91%2F1" 
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3.5 px-5 rounded-2xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-md shadow-brand-500/20 transition-all">
+                            <i class="fa-solid fa-route"></i>
+                            <span>Открыть в 2ГИС</span>
+                        </a>
+                        <a href="https://yandex.kz/maps/?text=%D0%A1%D0%B5%D0%BC%D0%B5%D0%B9%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9A%D0%B0%D1%80%D0%B6%D0%B0%D1%83%D0%B1%D0%B0%D0%B9%D1%83%D0%BB%D1%8B%2C%20249%D0%91%2F1" 
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3.5 px-5 rounded-2xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 font-bold text-sm flex items-center justify-center gap-2.5 transition-all">
+                            <i class="fa-solid fa-location-arrow text-brand-600"></i>
+                            <span>Открыть в Яндекс.Картах</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Встроенная интерактивная карта с меткой -->
+                <div class="lg:col-span-8 min-h-[360px] sm:min-h-[440px] rounded-3xl overflow-hidden border border-slate-200 shadow-lg relative bg-slate-100">
+                    <iframe 
+                        title="Карта проезда Abai Autoretail — г. Семей, ул. Каржаубайулы 249Б/1"
+                        src="https://yandex.ru/map-widget/v1/?text=%D0%A1%D0%B5%D0%BC%D0%B5%D0%B9%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9A%D0%B0%D1%80%D0%B6%D0%B0%D1%83%D0%B1%D0%B0%D0%B9%D1%83%D0%BB%D1%8B%2C%20249%D0%91%2F1&z=16"
+                        class="w-full h-full min-h-[360px] sm:min-h-[440px] border-0"
+                        loading="lazy"
+                        allowfullscreen="true">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ФУТЕР (FOOTER) ==================== -->
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-8 border-b border-slate-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-brand-500 flex items-center justify-center text-white font-black text-lg">
+                        AAR
+                    </div>
+                    <div>
+                        <span class="block text-lg font-extrabold text-white">ABAI <span class="text-brand-400">AUTORETAIL</span></span>
+                        <span class="block text-xs text-slate-400">Автомобили с пробегом в г. Семей</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-6 text-sm">
+                    <a href="https://instagram.com/abai_autoretail" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-brand-400 transition-colors">
+                        <i class="fa-brands fa-instagram text-brand-400 text-lg"></i>
+                        <span>@abai_autoretail</span>
+                    </a>
+                    <a href="tel:+77082601608" class="flex items-center gap-2 hover:text-brand-400 transition-colors">
+                        <i class="fa-brands fa-whatsapp text-brand-400 text-lg"></i>
+                        <span>+7 708 260 16 08</span>
+                    </a>
+                    <a href="#location" class="flex items-center gap-2 hover:text-brand-400 transition-colors">
+                        <i class="fa-solid fa-location-dot text-brand-400 text-lg"></i>
+                        <span>г. Семей, ул. Каржаубайулы 249Б/1</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>© 2026 Abai Autoretail. Все права защищены.</p>
+                <p>Выкуп • Продажа • Обмен автомобилей • г. Семей</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Всплывающее уведомление (Toast) вместо alert() -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 text-sm font-medium">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-brand-400 text-lg"></i>
+            <span id="toast-text">Уведомление</span>
+        </div>
+    </div>
+
+    <!-- ==================== СКРИПТ КАТАЛОГА И WHATSAPP ЛОГИКИ ==================== -->
+    <script>
+        /**
+         * СТРОГИЙ СПИСОК АВТОМОБИЛЕЙ В НАЛИЧИИ (ТОЛЬКО ЭТИ 5 МОДЕЛЕЙ)
+         * Локальные имена файлов фото (1000195164.jpg - 1000195168.jpg) настроены в поле image.
+         * Если файл еще не загружен в папку на GitHub, срабатывает стильная фирменная заглушка AAR.
+         */
+        const CARS_INVENTORY = [
+            {
+                id: 'camry-2024',
+                brand: 'Toyota',
+                title: 'Toyota Camry, 2024',
+                year: 2024,
+                price: '19 000 000 ₸',
+                oldPrice: null,
+                bodyAndColor: 'Серебристый седан',
+                image: '1000195164.jpg',
+                badge: 'Свежий год'
+            },
+            {
+                id: 'camry-2009',
+                brand: 'Toyota',
+                title: 'Toyota Camry, 2009',
+                year: 2009,
+                price: '6 000 000 ₸',
+                oldPrice: '6 300 000 ₸',
+                bodyAndColor: 'Черный седан',
+                image: '1000195165.jpg',
+                badge: 'Снижение цены'
+            },
+            {
+                id: 'camry-2021',
+                brand: 'Toyota',
+                title: 'Toyota Camry, 2021',
+                year: 2021,
+                price: '13 700 000 ₸',
+                oldPrice: null,
+                bodyAndColor: 'Серебристый седан',
+                image: '1000195166.jpg',
+                badge: 'В наличии'
+            },
+            {
+                id: 'priora-2012',
+                brand: 'Lada',
+                title: 'Lada Priora, 2012',
+                year: 2012,
+                price: '1 800 000 ₸',
+                oldPrice: null,
+                bodyAndColor: 'Серебристый хэтчбек/седан',
+                image: '1000195167.jpg',
+                badge: 'Доступная цена'
+            },
+            {
+                id: 'lexus-ls460-2007',
+                brand: 'Lexus',
+                title: 'Lexus LS 460, 2007',
+                year: 2007,
+                price: '8 000 000 ₸',
+                oldPrice: null,
+                bodyAndColor: 'Черный седан',
+                image: '1000195168.jpg',
+                badge: 'Бизнес-класс'
+            }
+        ];
+
+        const WHATSAPP_PHONE = '77082601608';
+
+        /**
+         * Генерирует SVG-заглушку в фирменном стиле AAR (если фото с GitHub еще не загружено)
+         */
+        function createBrandPlaceholderSVG(car) {
+            const isBlack = car.bodyAndColor.toLowerCase().includes('черн');
+            const carSilhouetteColor = isBlack ? '#1e293b' : '#94a3b8';
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+                    <defs>
+                        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#f8fafc"/>
+                            <stop offset="100%" stop-color="#e2e8f0"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="800" height="600" fill="url(#bg)"/>
+                    <!-- Верхняя плашка в стиле AAR -->
+                    <rect x="0" y="0" width="800" height="84" fill="#ffffff" fill-opacity="0.9"/>
+                    <rect x="32" y="20" width="44" height="44" rx="12" fill="#72bc18"/>
+                    <text x="54" y="48" font-family="Arial, sans-serif" font-weight="900" font-size="16" fill="#ffffff" text-anchor="middle">AAR</text>
+                    <text x="90" y="40" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#334155">АВТОМОБИЛИ</text>
+                    <text x="90" y="58" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#334155">С ПРОБЕГОМ</text>
+                    <text x="768" y="50" font-family="Arial, sans-serif" font-weight="800" font-size="26" fill="#0f172a" text-anchor="end">${car.price}</text>
+
+                    <!-- Крупный водяной знак AAR по центру -->
+                    <text x="400" y="290" font-family="Arial, sans-serif" font-weight="900" font-size="130" fill="#72bc18" fill-opacity="0.22" text-anchor="middle">AAR</text>
+                    <text x="400" y="325" font-family="Arial, sans-serif" font-weight="800" font-size="20" fill="#427210" fill-opacity="0.45" text-anchor="middle" letter-spacing="4">ABAI AUTO RETAIL</text>
+
+                    <!-- Силуэт автомобиля -->
+                    <g transform="translate(210, 325)">
+                        <path d="M40 90 L85 45 C105 28 135 22 180 22 L250 22 C285 22 315 35 340 55 L370 68 C382 73 388 82 388 94 L388 112 C388 120 382 125 372 125 L342 125 C342 102 323 84 300 84 C277 84 258 102 258 125 L132 125 C132 102 113 84 90 84 C67 84 48 102 48 125 L22 125 C12 125 6 118 6 108 L6 96 C6 91 15 90 40 90 Z" fill="${carSilhouetteColor}"/>
+                        <circle cx="90" cy="125" r="30" fill="#0f172a"/>
+                        <circle cx="90" cy="125" r="14" fill="#cbd5e1"/>
+                        <circle cx="300" cy="125" r="30" fill="#0f172a"/>
+                        <circle cx="300" cy="125" r="14" fill="#cbd5e1"/>
+                    </g>
+
+                    <!-- Нижняя зеленая плашка как на фирменных карточках AAR -->
+                    <rect x="0" y="510" width="800" height="90" fill="#8fd636"/>
+                    <text x="400" y="566" font-family="Arial, sans-serif" font-weight="900" font-size="34" fill="#0f172a" text-anchor="middle">${car.title.toUpperCase()}</text>
+                </svg>
+            `;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        /**
+         * Отрисовка карточек автомобилей в каталоге
+         */
+        function renderCars(filterBrand = 'all') {
+            const grid = document.getElementById('cars-grid');
+            grid.innerHTML = '';
+
+            const filteredCars = filterBrand === 'all'
+                ? CARS_INVENTORY
+                : CARS_INVENTORY.filter(car => car.brand === filterBrand);
+
+            filteredCars.forEach(car => {
+                const fallbackSrc = createBrandPlaceholderSVG(car);
+
+                const oldPriceHtml = car.oldPrice
+                    ? `<span class="text-sm font-semibold text-red-500 line-through mr-2">${car.oldPrice}</span>`
+                    : '';
+
+                const card = document.createElement('article');
+                card.className = 'group bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl hover:border-brand-300 transition-all duration-300 flex flex-col justify-between';
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Превью автомобиля (подтягивает 1000195164.jpg... или показывает стильную заглушку AAR) -->
+                        <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+                            <img src="${car.image}"
+                                 alt="${car.title}"
+                                 onerror="this.onerror=null; this.src='${fallbackSrc}';"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-3.5 left-3.5">
+                                <span class="px-3 py-1.5 rounded-xl text-xs font-bold shadow-sm ${car.oldPrice ? 'bg-red-500 text-white' : 'bg-white/95 text-slate-800 backdrop-blur-sm'}">
+                                    ${car.badge}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Информация об авто -->
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 text-xs font-semibold text-brand-700 mb-1.5">
+                                <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+                                <span>${car.bodyAndColor}</span>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-brand-600 transition-colors">
+                                ${car.title}
+                            </h3>
+                            <div class="mt-3 pt-3 border-t border-slate-100 flex items-baseline flex-wrap">
+                                ${oldPriceHtml}
+                                <span class="text-2xl font-black text-slate-900">${car.price}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Кнопка выбора автомобиля -->
+                    <div class="px-6 pb-6">
+                        <button type="button"
+                                onclick="selectCarAndScroll('${car.id}')"
+                                class="w-full py-3.5 px-5 rounded-2xl bg-brand-50 hover:bg-brand-500 text-brand-800 hover:text-white font-bold text-sm border border-brand-200 hover:border-brand-500 flex items-center justify-center gap-2 transition-all active:scale-95">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Выбрать авто</span>
+                        </button>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        /**
+         * Фильтрация карточек по марке
+         */
+        function filterCars(brand) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === brand) {
+                    btn.className = 'filter-btn active px-4 py-2.5 rounded-2xl text-sm font-semibold bg-brand-500 text-white shadow-sm transition-all';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-all';
+                }
+            });
+            renderCars(brand);
+        }
+
+        /**
+         * Заполнение выпадающего списка строго из 5 автомобилей
+         */
+        function populateCarSelect() {
+            const select = document.getElementById('car-select');
+            CARS_INVENTORY.forEach(car => {
+                const option = document.createElement('option');
+                option.value = car.id;
+                option.textContent = `${car.title} — ${car.price} (${car.bodyAndColor})`;
+                select.appendChild(option);
+            });
+        }
+
+        /**
+         * Формирование текста сообщения для WhatsApp по выбранному авто
+         */
+        function buildWhatsAppMessage(car) {
+            return `Здравствуйте, Abai Autoretail! Меня интересует автомобиль ${car.title} за ${car.price} (${car.bodyAndColor}). Подскажите, пожалуйста, он еще в наличии?`;
+        }
+
+        /**
+         * Обработка изменения выбора автомобиля в выпадающем списке
+         */
+        function handleCarSelection() {
+            const select = document.getElementById('car-select');
+            const selectedId = select.value;
+            const warningEl = document.getElementById('selection-warning');
+            const previewEl = document.getElementById('whatsapp-message-preview');
+            const submitBtn = document.getElementById('whatsapp-submit-btn');
+            const copyBtn = document.getElementById('copy-btn');
+
+            const selectedCar = CARS_INVENTORY.find(c => c.id === selectedId);
+
+            if (!selectedCar) {
+                // Состояние, когда авто НЕ выбрано
+                select.classList.remove('border-brand-500');
+                select.classList.add('border-slate-200');
+
+                warningEl.classList.remove('hidden');
+                previewEl.textContent = 'Выберите автомобиль выше, чтобы сформировать текст сообщения...';
+                previewEl.classList.add('text-slate-500', 'italic');
+                previewEl.classList.remove('text-slate-900', 'font-medium');
+
+                submitBtn.className = 'w-full py-4 px-6 rounded-2xl font-bold text-base sm:text-lg flex items-center justify-center gap-3 transition-all shadow-sm bg-slate-200 text-slate-500 cursor-not-allowed';
+                copyBtn.disabled = true;
+                return;
+            }
+
+            // Состояние, когда автомобиль выбран
+            select.classList.remove('border-slate-200', 'border-red-400', 'ring-4', 'ring-red-500/20');
+            select.classList.add('border-brand-500');
+
+            warningEl.classList.add('hidden');
+            previewEl.textContent = buildWhatsAppMessage(selectedCar);
+            previewEl.classList.remove('text-slate-500', 'italic');
+            previewEl.classList.add('text-slate-900', 'font-medium');
+
+            submitBtn.className = 'w-full py-4 px-6 rounded-2xl font-bold text-base sm:text-lg flex items-center justify-center gap-3 transition-all shadow-lg shadow-brand-500/30 bg-brand-500 hover:bg-brand-600 text-white cursor-pointer active:scale-[0.99]';
+            copyBtn.disabled = false;
+        }
+
+        /**
+         * Выбор авто из карточки и плавная прокрутка к форме WhatsApp
+         */
+        function selectCarAndScroll(carId) {
+            const select = document.getElementById('car-select');
+            select.value = carId;
+            handleCarSelection();
+
+            const orderSection = document.getElementById('whatsapp-order');
+            orderSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            const car = CARS_INVENTORY.find(c => c.id === carId);
+            if (car) {
+                showToast(`Выбран автомобиль: ${car.title}`);
+            }
+        }
+
+        /**
+         * Прокрутка к секции заказа с подсветкой необходимости выбора авто
+         */
+        function scrollToOrder() {
+            const orderSection = document.getElementById('whatsapp-order');
+            orderSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            const select = document.getElementById('car-select');
+            if (!select.value) {
+                select.classList.add('border-amber-400', 'ring-4', 'ring-amber-400/20');
+                setTimeout(() => {
+                    select.classList.remove('border-amber-400', 'ring-4', 'ring-amber-400/20');
+                }, 1800);
+            }
+        }
+
+        /**
+         * Переход в WhatsApp с обязательной проверкой выбранного авто
+         */
+        function openWhatsApp() {
+            const select = document.getElementById('car-select');
+            const selectedCar = CARS_INVENTORY.find(c => c.id === select.value);
+
+            if (!selectedCar) {
+                // Подсвечиваем требование выбрать машину перед отправкой
+                select.classList.remove('border-slate-200');
+                select.classList.add('border-red-400', 'ring-4', 'ring-red-500/20');
+                select.focus();
+                showToast('Сначала выберите автомобиль из списка!', true);
+                return;
+            }
+
+            const messageText = buildWhatsAppMessage(selectedCar);
+            const encodedText = encodeURIComponent(messageText);
+            const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodedText}`;
+
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        /**
+         * Копирование текста сообщения в буфер обмена (через execCommand для совместимости)
+         */
+        function copyMessageText() {
+            const select = document.getElementById('car-select');
+            const selectedCar = CARS_INVENTORY.find(c => c.id === select.value);
+            if (!selectedCar) return;
+
+            const textToCopy = buildWhatsAppMessage(selectedCar);
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = textToCopy;
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.opacity = '0';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+
+            try {
+                document.execCommand('copy');
+                const btnText = document.getElementById('copy-btn-text');
+                btnText.textContent = 'Скопировано!';
+                showToast('Текст сообщения скопирован');
+                setTimeout(() => {
+                    btnText.textContent = 'Скопировать';
+                }, 2000);
+            } catch (err) {
+                showToast('Не удалось скопировать текст', true);
+            } finally {
+                document.body.removeChild(tempTextarea);
+            }
+        }
+
+        /**
+         * Показ всплывающего уведомления
+         */
+        let toastTimeout;
+        function showToast(message, isWarning = false) {
+            const toast = document.getElementById('toast-notification');
+            const toastText = document.getElementById('toast-text');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastText.textContent = message;
+            toastIcon.className = isWarning
+                ? 'fa-solid fa-triangle-exclamation text-amber-400 text-lg'
+                : 'fa-solid fa-circle-check text-brand-400 text-lg';
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCars('all');
+            populateCarSelect();
+            handleCarSelection();
+        });
+    </script>
+</body>
+</html>
+```
